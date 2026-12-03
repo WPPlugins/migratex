@@ -1,0 +1,89 @@
+/*
+ * MigrateX in the WordPress admin menu.
+ *
+ * Gives the top-level item its own brand colour (emerald) instead of the admin colour
+ * scheme's, so it reads as one product with the screens it opens. Loaded on every admin page.
+ *
+ * Every selector is scoped to #toplevel_page_migratex and written with two IDs, which
+ * out-ranks the colour schemes' rules (one ID) without !important, and cannot touch any other
+ * plugin's menu item. The icon images come from custom properties set inline by
+ * Menu::enqueueMenuStyles(), so this file holds no url().
+ *
+ * Colours: #10b981 is the signature emerald (icon at rest, submenu accent). Where it has to sit
+ * behind white text the darker #047857 is used, because white on #10b981 is only 2.5:1 and on
+ * #047857 it is 5.5:1.
+ */
+
+#adminmenu #toplevel_page_migratex {
+	--om-brand: #10b981;
+	--om-brand-ink: #34d399;   /* brand green as text on the dark submenu */
+	--om-brand-solid: #047857; /* brand green behind white text */
+}
+
+/* ---------- the icon ---------- */
+
+#adminmenu #toplevel_page_migratex div.wp-menu-image {
+	background: var(--om-menu-icon) center / 20px 20px no-repeat;
+}
+
+/* The glyph slot WordPress reserves for icon fonts is not used. */
+#adminmenu #toplevel_page_migratex div.wp-menu-image::before {
+	content: none;
+}
+
+/* ---------- top-level item: hover, focus, open, current ---------- */
+
+#adminmenu li#toplevel_page_migratex:hover,
+#adminmenu li#toplevel_page_migratex:hover > a.menu-top,
+#adminmenu li#toplevel_page_migratex > a.menu-top:focus,
+#adminmenu li#toplevel_page_migratex.opensub > a.menu-top,
+#adminmenu li#toplevel_page_migratex.current > a.menu-top,
+#adminmenu li#toplevel_page_migratex.wp-has-current-submenu > a.wp-has-current-submenu,
+.folded #adminmenu li#toplevel_page_migratex.current.menu-top {
+	background: var(--om-brand-solid);
+	color: #fff;
+}
+
+/* On the coloured background the icon is white, not emerald. */
+#adminmenu li#toplevel_page_migratex:hover div.wp-menu-image,
+#adminmenu li#toplevel_page_migratex > a.menu-top:focus div.wp-menu-image,
+#adminmenu li#toplevel_page_migratex.opensub div.wp-menu-image,
+#adminmenu li#toplevel_page_migratex.current div.wp-menu-image,
+#adminmenu li#toplevel_page_migratex.wp-has-current-submenu div.wp-menu-image {
+	background-image: var(--om-menu-icon-active);
+}
+
+/* The little notch pointing at the page keeps the page background, as WordPress draws it. */
+
+/* ---------- submenu: Export, Import, Backups ---------- */
+
+#adminmenu li#toplevel_page_migratex .wp-submenu a:hover,
+#adminmenu li#toplevel_page_migratex .wp-submenu a:focus {
+	color: var(--om-brand-ink);
+}
+
+#adminmenu li#toplevel_page_migratex .wp-submenu li.current a,
+#adminmenu li#toplevel_page_migratex .wp-submenu li.current a:hover,
+#adminmenu li#toplevel_page_migratex .wp-submenu li.current a:focus {
+	color: var(--om-brand);
+	font-weight: 600;
+	box-shadow: inset 3px 0 0 var(--om-brand);
+}
+
+/* The title strip of the fly-out submenu in the folded menu. */
+#adminmenu li#toplevel_page_migratex.wp-has-current-submenu .wp-submenu .wp-submenu-head,
+.folded #adminmenu li#toplevel_page_migratex .wp-submenu .wp-submenu-head {
+	background: var(--om-brand-solid);
+	color: #fff;
+}
+
+/* Keyboard focus stays visible on the brand background. */
+#adminmenu li#toplevel_page_migratex > a.menu-top:focus {
+	box-shadow: inset 0 0 0 2px #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	#adminmenu li#toplevel_page_migratex > a.menu-top {
+		transition: background-color .15s ease;
+	}
+}
